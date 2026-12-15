@@ -7,7 +7,10 @@ class VectorStore:
     Qdrant 向量資料庫連線管理類別
     """
     def __init__(self):
-        self.client = AsyncQdrantClient(url=settings.VECTOR_DATABASE_URL)
+        self.client = AsyncQdrantClient(
+            url=settings.VECTOR_DATABASE_URL,
+            api_key=settings.VECTOR_DATABASE_API_KEY,
+        )
 
     async def close(self):
         """
