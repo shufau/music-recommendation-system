@@ -1,0 +1,29 @@
+進入當前專案的虛擬環境
+.venv\Scripts\activate
+
+退出虛擬環境
+deactivate
+
+全域安裝 Ruff
+uv tool install ruff
+
+解除安裝 Ruff
+uv tool uninstall ruff
+
+安裝 Ruff 於專案中
+uv add --dev ruff
+
+
+cd "C:\dev\05_backend"
+cd "C:\dev\06_frontend_ui"
+
+
+啟動：
+1. PostgreSQL (Port 5432) 與 Qdrant (Port 6333) 處於 Running 狀態
+2. (05_backend) uv run python -m uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+3. (06_frontend_ui) uv run streamlit run main.py
+
+測試：
+4. DBeaver、http://localhost:6333/dashboard
+5. http://127.0.0.1:8000/docs
+6. http://192.168.0.24:8501
